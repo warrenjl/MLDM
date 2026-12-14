@@ -13,6 +13,7 @@ Rcpp::List MLDM1(int mcmc_samples,
                  arma::mat v,
                  arma::mat R,
                  arma::mat x,
+                 int reference_region,
                  double metrop_sd_rho_trans,
                  Rcpp::Nullable<double> sigma2_gamma_prior = R_NilValue,
                  Rcpp::Nullable<arma::mat> Sigma_inv_scale_prior = R_NilValue,
@@ -30,9 +31,22 @@ int p_v = v.n_cols;
 int sum_n = sum(n);
 int p_g = g.n_cols;
 
+//Reference region
+int ref = reference_region - 1;
+arma::uvec nonref(d-1);
+int idx = 0;
+for(int j = 0; j < d; ++j){
+   if(j != ref){
+     
+     nonref(idx) = j;
+     idx++;
+   
+     }
+   }
+
 //kappa
 arma::mat M = arma::repmat(m, 1, (d-1));
-arma::mat kappa = z.cols(1, (d-1)) +
+arma::mat kappa = z.cols(nonref) +
                   -0.50*M;
        
 //X           
@@ -75,16 +89,25 @@ arma::mat X_star = arma::join_rows(X, G);
 //v_design
 Rcpp::List v_design_list(d-1);
 int total_rows = (d-1)*c*(1 + p_g);
-arma::mat v_design(total_rows, (p_v*c*(1 + p_g)), arma::fill::zeros);
+arma::mat v_design(total_rows, 
+                   (p_v*c*(1 + p_g)), 
+                   arma::fill::zeros);
 if(p_v > 0){
   
   for(int j = 0; j < (d-1); ++j){
   
-     arma::mat block(c*(1 + p_g), (p_v*c*(1 + p_g)), arma::fill::zeros);
-     arma::rowvec vrow = v.row(j);  
+     int k = nonref(j);
+    
+     arma::mat block(c*(1 + p_g), 
+                     (p_v*c*(1 + p_g)), 
+                     arma::fill::zeros);
+     arma::rowvec vrow = v.row(k) - v.row(ref);  
   
-     for(int k = 0; k < c*(1 + p_g); ++k){
-        block.submat(k, (k*p_v), k, (k*p_v + p_v - 1)) = vrow;
+     for(int l = 0; l < c*(1 + p_g); ++l){
+        block.submat(l, 
+                     (l*p_v), 
+                     l, 
+                     (l*p_v + p_v - 1)) = vrow;
         }
      v_design_list[j] = block;
 
@@ -93,7 +116,8 @@ if(p_v > 0){
   for(int j = 0; j < (d-1); ++j){
   
      arma::mat block = Rcpp::as<arma::mat>(v_design_list[j]);
-     v_design.rows((j*c*(1 + p_g)), ((j + 1)*c*(1 + p_g) - 1)) = block;
+     v_design.rows((j*c*(1 + p_g)), 
+                   ((j + 1)*c*(1 + p_g) - 1)) = block;
 
      }
   
@@ -156,8 +180,8 @@ arma::mat theta_prior_mean = arma::reshape(prod,
 
 arma::mat temp_mat(sum_n, d); temp_mat.fill(0.00);
 for(int j = 0; j < (d-1); ++j){
-  temp_mat.col(j + 1) = X_star*theta.slice(0).col(j) +
-                        alpha.col(j);
+  temp_mat.col(nonref(j)) = X_star*theta.slice(0).col(j) +
+                            alpha.col(j);
   }
 
 Sigma_inv.slice(0) = arma::eye((c*(1 + p_g)), (c*(1 + p_g)));
@@ -172,10 +196,15 @@ if(rho_init.isNotNull()){
 arma::mat Q_piece = arma::diagmat(arma::sum(R, 1)) +
                     -R;
 arma::mat Q = rho(0)*Q_piece +
-              (1.00 - rho(0))*eye((d-1), (d-1));
-double log_deter = 0.00; 
-double sign = 0.00;     
-log_det(log_deter, sign, Q);
+              (1.00 - rho(0))*eye(d, d);
+
+//H matrix
+arma::mat H = Q.submat(nonref, nonref) +
+              -((1.00 - rho(0))/d)*arma::ones(d-1, d-1);
+              
+double log_deter_H = 0.00; 
+double sign_H = 0.00;     
+log_det(log_deter_H, sign_H, H);
 
 //Metropolis Settings
 int acctot_rho_trans = 1;
@@ -188,7 +217,7 @@ for(int j = 1; j < mcmc_samples; ++j){
      
       //log_sum_exp
       arma::mat temp_mat_reduced = temp_mat;
-      temp_mat_reduced.shed_col(k+1);
+      temp_mat_reduced.shed_col(nonref(k));
      
       arma::vec log_sum_exp(temp_mat_reduced.n_rows);
       for(arma::uword l = 0; l < temp_mat_reduced.n_rows; ++l){
@@ -208,36 +237,23 @@ for(int j = 1; j < mcmc_samples; ++j){
                                   log_sum_exp);
       
       //theta
-      theta.slice(j).col(k) = theta_update(X_star,
-                                           R.col(k),
+      theta.slice(j).col(k) = theta_update(k,
+                                           X_star,
+                                           H.row(k).t(),
                                            c,
                                            p_g,
                                            n,
-                                           sum(R.col(k)),
                                            kappa.col(k),
                                            omega.col(k),
                                            theta.slice(j),
                                            alpha.col(k),
                                            Sigma_inv.slice(j-1),
-                                           rho(j-1),
                                            log_sum_exp,
                                            theta_prior_mean,
                                            theta_prior_mean.col(k));
-      temp_mat.col(k+1) = X_star*theta.slice(j).col(k) +
-                          alpha.col(k);
+      temp_mat.col(nonref(k)) = X_star*theta.slice(j).col(k) +
+                                alpha.col(k);
       
-      }
-   
-   //Centering on the fly
-   for(int k = 0; k < (c*(1 + p_g)); ++k){
-     
-      double spatial_mean = mean(theta.slice(j).row(k) - theta_prior_mean.row(k));
-      theta.slice(j).row(k) = theta.slice(j).row(k) + 
-                             -spatial_mean;
-       
-      }
-   for(int k = 0; k < (d-1); ++k){
-      temp_mat.col(k+1) = X_star*theta.slice(j).col(k);
       }
    
    //gamma
@@ -248,13 +264,13 @@ for(int j = 1; j < mcmc_samples; ++j){
                                           p_g,
                                           theta.slice(j),
                                           Sigma_inv.slice(j-1),
-                                          Q,
+                                          H,
                                           gamma_prior_cov_inv);
    gamma.slice(j) = Rcpp::as<arma::mat>(gamma_output[0]);
    gamma_long = Rcpp::as<arma::vec>(gamma_output[1]);
    arma::vec prod = v_design*gamma_long;
    theta_prior_mean = arma::reshape(prod,  
-                                    (c*(1 + p_g)), 
+                                    c*(1 + p_g), 
                                     (d-1));
    
    //Sigma_inv
@@ -264,12 +280,13 @@ for(int j = 1; j < mcmc_samples; ++j){
                                          v_design_list,
                                          theta.slice(j),
                                          gamma_long,
-                                         Q,
+                                         H,
                                          Sigma_inv_scale_inv,
                                          Sigma_inv_df);
    
    //rho
-   Rcpp::List rho_output = rho_update(c,
+   Rcpp::List rho_output = rho_update(nonref,
+                                      c,
                                       d,
                                       p_g,
                                       R,
@@ -277,14 +294,16 @@ for(int j = 1; j < mcmc_samples; ++j){
                                       Sigma_inv.slice(j),
                                       rho(j-1),
                                       Q,
-                                      log_deter,
+                                      H,
+                                      log_deter_H,
                                       theta_prior_mean,
                                       metrop_sd_rho_trans,
                                       acctot_rho_trans);
    rho(j) = Rcpp::as<double>(rho_output[0]);
    acctot_rho_trans = Rcpp::as<int>(rho_output[1]);
    Q = Rcpp::as<arma::mat>(rho_output[2]);
-   log_deter = Rcpp::as<double>(rho_output[3]);
+   H = Rcpp::as<arma::mat>(rho_output[3]);
+   log_deter_H = Rcpp::as<double>(rho_output[4]);
    
    //beta
    beta.slice(j) = theta.slice(j).rows(0, (c - 1));
@@ -318,6 +337,8 @@ for(int j = 1; j < mcmc_samples; ++j){
                              Rcpp::Named("delta") = delta,
                              Rcpp::Named("Sigma_inv") = Sigma_inv,
                              Rcpp::Named("rho") = rho,
+                             Rcpp::Named("reference_region") = reference_region,
+                             Rcpp::Named("nonref") = nonref,
                              Rcpp::Named("acctot_rho_trans") = acctot_rho_trans);
   
    }
