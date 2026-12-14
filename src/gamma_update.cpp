@@ -11,7 +11,7 @@ Rcpp::List gamma_update(Rcpp::List v_design_list,
                         int p_g,
                         arma::mat theta,
                         arma::mat Sigma_inv_old,
-                        arma::mat Q,
+                        arma::mat H,
                         arma::mat gamma_prior_cov_inv){
 
 int c_star = c*(1 + p_g);
@@ -26,14 +26,14 @@ for(int j = 0; j < (d-1); ++j){
    arma::mat VjT_SigInv = Vj.t()*Sigma_inv_old;
    for(int k = 0; k < (d-1); ++k){
       arma::mat Vk = Rcpp::as<arma::mat>(v_design_list[k]);
-      cov_gamma_inv += Q(j,k) * (VjT_SigInv * Vk);
+      cov_gamma_inv += H(j,k) * (VjT_SigInv*Vk);
       }
 
-   arma::vec Qrow_theta(c_star, arma::fill::zeros);
+   arma::vec Hrow_theta(c_star, arma::fill::zeros);
    for(int k = 0; k < (d-1); ++k){
-      Qrow_theta += Q(j,k) * theta.col(k);
+      Hrow_theta += H(j,k)*theta.col(k);
       }
-   mean_gamma_unscaled += VjT_SigInv * Qrow_theta;
+   mean_gamma_unscaled += VjT_SigInv*Hrow_theta;
 
    }
 

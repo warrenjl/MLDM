@@ -12,7 +12,7 @@ arma::mat Sigma_inv_update(int c,
                            Rcpp::List v_design_list,
                            arma::mat theta,
                            arma::vec gamma_long,
-                           arma::mat Q,
+                           arma::mat H,
                            arma::mat Sigma_inv_scale_inv,
                            double Sigma_inv_df){
 
@@ -22,7 +22,7 @@ for(int j = 0; j < (d-1); ++j){
               -Rcpp::as<arma::mat>(v_design_list[j])*gamma_long;
    }
 
-arma::mat temp = inv_sympd(B*Q*B.t() + Sigma_inv_scale_inv);
+arma::mat temp = inv_sympd(B*H*B.t() + Sigma_inv_scale_inv);
 
 double df = d + 
             -1 +

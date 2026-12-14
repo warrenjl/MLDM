@@ -15,7 +15,11 @@ double sigma2_update(int k,
                      double b_sigma2){
 
 arma::mat alpha_k = alpha.rows(counter, (counter + n - 1));
-double rate_update = arma::accu(alpha_k % alpha_k)/2.00 +
+arma::vec row_sums = arma::sum(alpha_k, 1);
+double quad_form = arma::accu(alpha_k%alpha_k) +
+                   -arma::accu(row_sums%row_sums)/d;
+                   
+double rate_update = quad_form/2.00 +
                      b_sigma2;
 double sigma2 = 1.00/R::rgamma(shape_update,
                                (1.00/rate_update));

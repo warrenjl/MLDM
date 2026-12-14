@@ -6,18 +6,17 @@ using namespace Rcpp;
 // [[Rcpp::depends(RcppArmadillo)]]
 // [[Rcpp::export]]
 
-arma::vec theta_update(arma::mat X_star,
-                       arma::vec R,
+arma::vec theta_update(int k,
+                       arma::mat X_star,
+                       arma::vec H_row,
                        int c,
                        int p_g,
                        arma::vec n,
-                       int sum_R,
                        arma::vec kappa,
                        arma::vec omega,
                        arma::mat theta,
                        arma::vec alpha,
                        arma::mat Sigma_inv_old,
-                       double rho_old,
                        arma::vec log_sum_exp,
                        arma::mat theta_prior_mean_mat,
                        arma::vec theta_prior_mean_vec){
@@ -57,12 +56,20 @@ else{
    x_trans_kappa_full = x_trans_kappa;
    }
 
-arma::mat cov_theta = inv_sympd(XtOmegaXstar_full +
-                                (Sigma_inv_old*(rho_old*sum_R + 1.00 - rho_old)));
+double H_kk = H_row(k);
+arma::vec H_row_off = H_row;
+H_row_off(k) = 0.00;
 
-arma::vec mean_theta = cov_theta*(x_trans_kappa_full +
-                                  rho_old*(Sigma_inv_old*((theta - theta_prior_mean_mat)*R)) + 
-                                  (rho_old*sum_R + 1.00 - rho_old)*(Sigma_inv_old*theta_prior_mean_vec));
+arma::mat theta_centered = theta + 
+                           -theta_prior_mean_mat;
+
+arma::vec theta_prior_mean = theta_prior_mean_vec +
+                             -(theta_centered*H_row_off)/H_kk;
+
+arma::mat cov_theta = inv_sympd(XtOmegaXstar_full +
+                      H_kk*Sigma_inv_old);
+
+arma::vec mean_theta = cov_theta*(x_trans_kappa_full + H_kk*Sigma_inv_old*theta_prior_mean);
 
 arma::mat ind_norms = arma::randn(1, (c*(1 + p_g)));
 arma::vec theta_new = mean_theta + 

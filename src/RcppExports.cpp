@@ -12,8 +12,8 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
 // MLDM1
-Rcpp::List MLDM1(int mcmc_samples, arma::mat z, arma::vec n, arma::vec m, arma::mat v, arma::mat R, arma::mat x, double metrop_sd_rho_trans, Rcpp::Nullable<double> sigma2_gamma_prior, Rcpp::Nullable<arma::mat> Sigma_inv_scale_prior, Rcpp::Nullable<double> Sigma_inv_df_prior, Rcpp::Nullable<arma::mat> theta_init, Rcpp::Nullable<arma::mat> gamma_init, Rcpp::Nullable<arma::mat> Sigma_inv_init, Rcpp::Nullable<double> rho_init);
-RcppExport SEXP _MLDM_MLDM1(SEXP mcmc_samplesSEXP, SEXP zSEXP, SEXP nSEXP, SEXP mSEXP, SEXP vSEXP, SEXP RSEXP, SEXP xSEXP, SEXP metrop_sd_rho_transSEXP, SEXP sigma2_gamma_priorSEXP, SEXP Sigma_inv_scale_priorSEXP, SEXP Sigma_inv_df_priorSEXP, SEXP theta_initSEXP, SEXP gamma_initSEXP, SEXP Sigma_inv_initSEXP, SEXP rho_initSEXP) {
+Rcpp::List MLDM1(int mcmc_samples, arma::mat z, arma::vec n, arma::vec m, arma::mat v, arma::mat R, arma::mat x, int reference_region, double metrop_sd_rho_trans, Rcpp::Nullable<double> sigma2_gamma_prior, Rcpp::Nullable<arma::mat> Sigma_inv_scale_prior, Rcpp::Nullable<double> Sigma_inv_df_prior, Rcpp::Nullable<arma::mat> theta_init, Rcpp::Nullable<arma::mat> gamma_init, Rcpp::Nullable<arma::mat> Sigma_inv_init, Rcpp::Nullable<double> rho_init);
+RcppExport SEXP _MLDM_MLDM1(SEXP mcmc_samplesSEXP, SEXP zSEXP, SEXP nSEXP, SEXP mSEXP, SEXP vSEXP, SEXP RSEXP, SEXP xSEXP, SEXP reference_regionSEXP, SEXP metrop_sd_rho_transSEXP, SEXP sigma2_gamma_priorSEXP, SEXP Sigma_inv_scale_priorSEXP, SEXP Sigma_inv_df_priorSEXP, SEXP theta_initSEXP, SEXP gamma_initSEXP, SEXP Sigma_inv_initSEXP, SEXP rho_initSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -24,6 +24,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< arma::mat >::type v(vSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type R(RSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type x(xSEXP);
+    Rcpp::traits::input_parameter< int >::type reference_region(reference_regionSEXP);
     Rcpp::traits::input_parameter< double >::type metrop_sd_rho_trans(metrop_sd_rho_transSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<double> >::type sigma2_gamma_prior(sigma2_gamma_priorSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<arma::mat> >::type Sigma_inv_scale_prior(Sigma_inv_scale_priorSEXP);
@@ -32,13 +33,13 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< Rcpp::Nullable<arma::mat> >::type gamma_init(gamma_initSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<arma::mat> >::type Sigma_inv_init(Sigma_inv_initSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<double> >::type rho_init(rho_initSEXP);
-    rcpp_result_gen = Rcpp::wrap(MLDM1(mcmc_samples, z, n, m, v, R, x, metrop_sd_rho_trans, sigma2_gamma_prior, Sigma_inv_scale_prior, Sigma_inv_df_prior, theta_init, gamma_init, Sigma_inv_init, rho_init));
+    rcpp_result_gen = Rcpp::wrap(MLDM1(mcmc_samples, z, n, m, v, R, x, reference_region, metrop_sd_rho_trans, sigma2_gamma_prior, Sigma_inv_scale_prior, Sigma_inv_df_prior, theta_init, gamma_init, Sigma_inv_init, rho_init));
     return rcpp_result_gen;
 END_RCPP
 }
 // MLDM
-Rcpp::List MLDM(int mcmc_samples, arma::mat z, arma::vec n, arma::vec m, arma::mat v, arma::mat R, arma::mat x, double metrop_sd_rho_trans, Rcpp::Nullable<double> sigma2_gamma_prior, Rcpp::Nullable<double> a_sigma2_prior, Rcpp::Nullable<double> b_sigma2_prior, Rcpp::Nullable<arma::mat> Sigma_inv_scale_prior, Rcpp::Nullable<double> Sigma_inv_df_prior, Rcpp::Nullable<arma::mat> theta_init, Rcpp::Nullable<arma::mat> gamma_init, Rcpp::Nullable<arma::mat> alpha_init, Rcpp::Nullable<arma::vec> sigma2_init, Rcpp::Nullable<arma::mat> Sigma_inv_init, Rcpp::Nullable<double> rho_init);
-RcppExport SEXP _MLDM_MLDM(SEXP mcmc_samplesSEXP, SEXP zSEXP, SEXP nSEXP, SEXP mSEXP, SEXP vSEXP, SEXP RSEXP, SEXP xSEXP, SEXP metrop_sd_rho_transSEXP, SEXP sigma2_gamma_priorSEXP, SEXP a_sigma2_priorSEXP, SEXP b_sigma2_priorSEXP, SEXP Sigma_inv_scale_priorSEXP, SEXP Sigma_inv_df_priorSEXP, SEXP theta_initSEXP, SEXP gamma_initSEXP, SEXP alpha_initSEXP, SEXP sigma2_initSEXP, SEXP Sigma_inv_initSEXP, SEXP rho_initSEXP) {
+Rcpp::List MLDM(int mcmc_samples, arma::mat z, arma::vec n, arma::vec m, arma::mat v, arma::mat R, arma::mat x, int reference_region, double metrop_sd_rho_trans, Rcpp::Nullable<double> sigma2_gamma_prior, Rcpp::Nullable<double> a_sigma2_prior, Rcpp::Nullable<double> b_sigma2_prior, Rcpp::Nullable<arma::mat> Sigma_inv_scale_prior, Rcpp::Nullable<double> Sigma_inv_df_prior, Rcpp::Nullable<arma::mat> theta_init, Rcpp::Nullable<arma::mat> gamma_init, Rcpp::Nullable<arma::mat> alpha_init, Rcpp::Nullable<arma::vec> sigma2_init, Rcpp::Nullable<arma::mat> Sigma_inv_init, Rcpp::Nullable<double> rho_init);
+RcppExport SEXP _MLDM_MLDM(SEXP mcmc_samplesSEXP, SEXP zSEXP, SEXP nSEXP, SEXP mSEXP, SEXP vSEXP, SEXP RSEXP, SEXP xSEXP, SEXP reference_regionSEXP, SEXP metrop_sd_rho_transSEXP, SEXP sigma2_gamma_priorSEXP, SEXP a_sigma2_priorSEXP, SEXP b_sigma2_priorSEXP, SEXP Sigma_inv_scale_priorSEXP, SEXP Sigma_inv_df_priorSEXP, SEXP theta_initSEXP, SEXP gamma_initSEXP, SEXP alpha_initSEXP, SEXP sigma2_initSEXP, SEXP Sigma_inv_initSEXP, SEXP rho_initSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -49,6 +50,7 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< arma::mat >::type v(vSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type R(RSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type x(xSEXP);
+    Rcpp::traits::input_parameter< int >::type reference_region(reference_regionSEXP);
     Rcpp::traits::input_parameter< double >::type metrop_sd_rho_trans(metrop_sd_rho_transSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<double> >::type sigma2_gamma_prior(sigma2_gamma_priorSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<double> >::type a_sigma2_prior(a_sigma2_priorSEXP);
@@ -61,13 +63,13 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< Rcpp::Nullable<arma::vec> >::type sigma2_init(sigma2_initSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<arma::mat> >::type Sigma_inv_init(Sigma_inv_initSEXP);
     Rcpp::traits::input_parameter< Rcpp::Nullable<double> >::type rho_init(rho_initSEXP);
-    rcpp_result_gen = Rcpp::wrap(MLDM(mcmc_samples, z, n, m, v, R, x, metrop_sd_rho_trans, sigma2_gamma_prior, a_sigma2_prior, b_sigma2_prior, Sigma_inv_scale_prior, Sigma_inv_df_prior, theta_init, gamma_init, alpha_init, sigma2_init, Sigma_inv_init, rho_init));
+    rcpp_result_gen = Rcpp::wrap(MLDM(mcmc_samples, z, n, m, v, R, x, reference_region, metrop_sd_rho_trans, sigma2_gamma_prior, a_sigma2_prior, b_sigma2_prior, Sigma_inv_scale_prior, Sigma_inv_df_prior, theta_init, gamma_init, alpha_init, sigma2_init, Sigma_inv_init, rho_init));
     return rcpp_result_gen;
 END_RCPP
 }
 // Sigma_inv_update
-arma::mat Sigma_inv_update(int c, int d, int p_g, Rcpp::List v_design_list, arma::mat theta, arma::vec gamma_long, arma::mat Q, arma::mat Sigma_inv_scale_inv, double Sigma_inv_df);
-RcppExport SEXP _MLDM_Sigma_inv_update(SEXP cSEXP, SEXP dSEXP, SEXP p_gSEXP, SEXP v_design_listSEXP, SEXP thetaSEXP, SEXP gamma_longSEXP, SEXP QSEXP, SEXP Sigma_inv_scale_invSEXP, SEXP Sigma_inv_dfSEXP) {
+arma::mat Sigma_inv_update(int c, int d, int p_g, Rcpp::List v_design_list, arma::mat theta, arma::vec gamma_long, arma::mat H, arma::mat Sigma_inv_scale_inv, double Sigma_inv_df);
+RcppExport SEXP _MLDM_Sigma_inv_update(SEXP cSEXP, SEXP dSEXP, SEXP p_gSEXP, SEXP v_design_listSEXP, SEXP thetaSEXP, SEXP gamma_longSEXP, SEXP HSEXP, SEXP Sigma_inv_scale_invSEXP, SEXP Sigma_inv_dfSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -77,16 +79,16 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< Rcpp::List >::type v_design_list(v_design_listSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type theta(thetaSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type gamma_long(gamma_longSEXP);
-    Rcpp::traits::input_parameter< arma::mat >::type Q(QSEXP);
+    Rcpp::traits::input_parameter< arma::mat >::type H(HSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type Sigma_inv_scale_inv(Sigma_inv_scale_invSEXP);
     Rcpp::traits::input_parameter< double >::type Sigma_inv_df(Sigma_inv_dfSEXP);
-    rcpp_result_gen = Rcpp::wrap(Sigma_inv_update(c, d, p_g, v_design_list, theta, gamma_long, Q, Sigma_inv_scale_inv, Sigma_inv_df));
+    rcpp_result_gen = Rcpp::wrap(Sigma_inv_update(c, d, p_g, v_design_list, theta, gamma_long, H, Sigma_inv_scale_inv, Sigma_inv_df));
     return rcpp_result_gen;
 END_RCPP
 }
 // alpha_update
-arma::vec alpha_update(arma::mat X_star, int sum_n, arma::vec kappa, arma::vec omega, arma::vec theta, arma::vec log_sum_exp, arma::mat alpha_prior_cov_inv);
-RcppExport SEXP _MLDM_alpha_update(SEXP X_starSEXP, SEXP sum_nSEXP, SEXP kappaSEXP, SEXP omegaSEXP, SEXP thetaSEXP, SEXP log_sum_expSEXP, SEXP alpha_prior_cov_invSEXP) {
+arma::vec alpha_update(arma::mat X_star, int sum_n, arma::vec kappa, arma::vec omega, arma::vec theta, arma::vec log_sum_exp, arma::vec alpha_prior_mean, arma::mat alpha_prior_cov_inv);
+RcppExport SEXP _MLDM_alpha_update(SEXP X_starSEXP, SEXP sum_nSEXP, SEXP kappaSEXP, SEXP omegaSEXP, SEXP thetaSEXP, SEXP log_sum_expSEXP, SEXP alpha_prior_meanSEXP, SEXP alpha_prior_cov_invSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -96,14 +98,15 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< arma::vec >::type omega(omegaSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type theta(thetaSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type log_sum_exp(log_sum_expSEXP);
+    Rcpp::traits::input_parameter< arma::vec >::type alpha_prior_mean(alpha_prior_meanSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type alpha_prior_cov_inv(alpha_prior_cov_invSEXP);
-    rcpp_result_gen = Rcpp::wrap(alpha_update(X_star, sum_n, kappa, omega, theta, log_sum_exp, alpha_prior_cov_inv));
+    rcpp_result_gen = Rcpp::wrap(alpha_update(X_star, sum_n, kappa, omega, theta, log_sum_exp, alpha_prior_mean, alpha_prior_cov_inv));
     return rcpp_result_gen;
 END_RCPP
 }
 // gamma_update
-Rcpp::List gamma_update(Rcpp::List v_design_list, int c, int d, int p_v, int p_g, arma::mat theta, arma::mat Sigma_inv_old, arma::mat Q, arma::mat gamma_prior_cov_inv);
-RcppExport SEXP _MLDM_gamma_update(SEXP v_design_listSEXP, SEXP cSEXP, SEXP dSEXP, SEXP p_vSEXP, SEXP p_gSEXP, SEXP thetaSEXP, SEXP Sigma_inv_oldSEXP, SEXP QSEXP, SEXP gamma_prior_cov_invSEXP) {
+Rcpp::List gamma_update(Rcpp::List v_design_list, int c, int d, int p_v, int p_g, arma::mat theta, arma::mat Sigma_inv_old, arma::mat H, arma::mat gamma_prior_cov_inv);
+RcppExport SEXP _MLDM_gamma_update(SEXP v_design_listSEXP, SEXP cSEXP, SEXP dSEXP, SEXP p_vSEXP, SEXP p_gSEXP, SEXP thetaSEXP, SEXP Sigma_inv_oldSEXP, SEXP HSEXP, SEXP gamma_prior_cov_invSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -114,9 +117,9 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< int >::type p_g(p_gSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type theta(thetaSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type Sigma_inv_old(Sigma_inv_oldSEXP);
-    Rcpp::traits::input_parameter< arma::mat >::type Q(QSEXP);
+    Rcpp::traits::input_parameter< arma::mat >::type H(HSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type gamma_prior_cov_inv(gamma_prior_cov_invSEXP);
-    rcpp_result_gen = Rcpp::wrap(gamma_update(v_design_list, c, d, p_v, p_g, theta, Sigma_inv_old, Q, gamma_prior_cov_inv));
+    rcpp_result_gen = Rcpp::wrap(gamma_update(v_design_list, c, d, p_v, p_g, theta, Sigma_inv_old, H, gamma_prior_cov_inv));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -136,26 +139,28 @@ BEGIN_RCPP
 END_RCPP
 }
 // p_signal_full_create
-arma::cube p_signal_full_create(arma::cube beta, arma::cube gamma, arma::mat v);
-RcppExport SEXP _MLDM_p_signal_full_create(SEXP betaSEXP, SEXP gammaSEXP, SEXP vSEXP) {
+arma::cube p_signal_full_create(int reference_region, arma::cube beta, arma::cube gamma, arma::mat v);
+RcppExport SEXP _MLDM_p_signal_full_create(SEXP reference_regionSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP vSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type reference_region(reference_regionSEXP);
     Rcpp::traits::input_parameter< arma::cube >::type beta(betaSEXP);
     Rcpp::traits::input_parameter< arma::cube >::type gamma(gammaSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type v(vSEXP);
-    rcpp_result_gen = Rcpp::wrap(p_signal_full_create(beta, gamma, v));
+    rcpp_result_gen = Rcpp::wrap(p_signal_full_create(reference_region, beta, gamma, v));
     return rcpp_result_gen;
 END_RCPP
 }
 // p_signal_space_create
-arma::cube p_signal_space_create(arma::cube beta);
-RcppExport SEXP _MLDM_p_signal_space_create(SEXP betaSEXP) {
+arma::cube p_signal_space_create(int reference_region, arma::cube beta);
+RcppExport SEXP _MLDM_p_signal_space_create(SEXP reference_regionSEXP, SEXP betaSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type reference_region(reference_regionSEXP);
     Rcpp::traits::input_parameter< arma::cube >::type beta(betaSEXP);
-    rcpp_result_gen = Rcpp::wrap(p_signal_space_create(beta));
+    rcpp_result_gen = Rcpp::wrap(p_signal_space_create(reference_region, beta));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -194,11 +199,12 @@ BEGIN_RCPP
 END_RCPP
 }
 // rho_update
-Rcpp::List rho_update(int c, int d, int p_g, arma::mat R, arma::mat theta, arma::mat Sigma_inv, double rho_old, arma::mat Q, double log_deter, arma::mat theta_prior_mean_mat, double metrop_sd_rho_trans, int acctot_rho_trans);
-RcppExport SEXP _MLDM_rho_update(SEXP cSEXP, SEXP dSEXP, SEXP p_gSEXP, SEXP RSEXP, SEXP thetaSEXP, SEXP Sigma_invSEXP, SEXP rho_oldSEXP, SEXP QSEXP, SEXP log_deterSEXP, SEXP theta_prior_mean_matSEXP, SEXP metrop_sd_rho_transSEXP, SEXP acctot_rho_transSEXP) {
+Rcpp::List rho_update(arma::uvec nonref, int c, int d, int p_g, arma::mat R, arma::mat theta, arma::mat Sigma_inv, double rho_old, arma::mat Q, arma::mat H, double log_deter_H, arma::mat theta_prior_mean_mat, double metrop_sd_rho_trans, int acctot_rho_trans);
+RcppExport SEXP _MLDM_rho_update(SEXP nonrefSEXP, SEXP cSEXP, SEXP dSEXP, SEXP p_gSEXP, SEXP RSEXP, SEXP thetaSEXP, SEXP Sigma_invSEXP, SEXP rho_oldSEXP, SEXP QSEXP, SEXP HSEXP, SEXP log_deter_HSEXP, SEXP theta_prior_mean_matSEXP, SEXP metrop_sd_rho_transSEXP, SEXP acctot_rho_transSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< arma::uvec >::type nonref(nonrefSEXP);
     Rcpp::traits::input_parameter< int >::type c(cSEXP);
     Rcpp::traits::input_parameter< int >::type d(dSEXP);
     Rcpp::traits::input_parameter< int >::type p_g(p_gSEXP);
@@ -207,11 +213,12 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< arma::mat >::type Sigma_inv(Sigma_invSEXP);
     Rcpp::traits::input_parameter< double >::type rho_old(rho_oldSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type Q(QSEXP);
-    Rcpp::traits::input_parameter< double >::type log_deter(log_deterSEXP);
+    Rcpp::traits::input_parameter< arma::mat >::type H(HSEXP);
+    Rcpp::traits::input_parameter< double >::type log_deter_H(log_deter_HSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type theta_prior_mean_mat(theta_prior_mean_matSEXP);
     Rcpp::traits::input_parameter< double >::type metrop_sd_rho_trans(metrop_sd_rho_transSEXP);
     Rcpp::traits::input_parameter< int >::type acctot_rho_trans(acctot_rho_transSEXP);
-    rcpp_result_gen = Rcpp::wrap(rho_update(c, d, p_g, R, theta, Sigma_inv, rho_old, Q, log_deter, theta_prior_mean_mat, metrop_sd_rho_trans, acctot_rho_trans));
+    rcpp_result_gen = Rcpp::wrap(rho_update(nonref, c, d, p_g, R, theta, Sigma_inv, rho_old, Q, H, log_deter_H, theta_prior_mean_mat, metrop_sd_rho_trans, acctot_rho_trans));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -233,46 +240,45 @@ BEGIN_RCPP
 END_RCPP
 }
 // theta_update
-arma::vec theta_update(arma::mat X_star, arma::vec R, int c, int p_g, arma::vec n, int sum_R, arma::vec kappa, arma::vec omega, arma::mat theta, arma::vec alpha, arma::mat Sigma_inv_old, double rho_old, arma::vec log_sum_exp, arma::mat theta_prior_mean_mat, arma::vec theta_prior_mean_vec);
-RcppExport SEXP _MLDM_theta_update(SEXP X_starSEXP, SEXP RSEXP, SEXP cSEXP, SEXP p_gSEXP, SEXP nSEXP, SEXP sum_RSEXP, SEXP kappaSEXP, SEXP omegaSEXP, SEXP thetaSEXP, SEXP alphaSEXP, SEXP Sigma_inv_oldSEXP, SEXP rho_oldSEXP, SEXP log_sum_expSEXP, SEXP theta_prior_mean_matSEXP, SEXP theta_prior_mean_vecSEXP) {
+arma::vec theta_update(int k, arma::mat X_star, arma::vec H_row, int c, int p_g, arma::vec n, arma::vec kappa, arma::vec omega, arma::mat theta, arma::vec alpha, arma::mat Sigma_inv_old, arma::vec log_sum_exp, arma::mat theta_prior_mean_mat, arma::vec theta_prior_mean_vec);
+RcppExport SEXP _MLDM_theta_update(SEXP kSEXP, SEXP X_starSEXP, SEXP H_rowSEXP, SEXP cSEXP, SEXP p_gSEXP, SEXP nSEXP, SEXP kappaSEXP, SEXP omegaSEXP, SEXP thetaSEXP, SEXP alphaSEXP, SEXP Sigma_inv_oldSEXP, SEXP log_sum_expSEXP, SEXP theta_prior_mean_matSEXP, SEXP theta_prior_mean_vecSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type k(kSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type X_star(X_starSEXP);
-    Rcpp::traits::input_parameter< arma::vec >::type R(RSEXP);
+    Rcpp::traits::input_parameter< arma::vec >::type H_row(H_rowSEXP);
     Rcpp::traits::input_parameter< int >::type c(cSEXP);
     Rcpp::traits::input_parameter< int >::type p_g(p_gSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type n(nSEXP);
-    Rcpp::traits::input_parameter< int >::type sum_R(sum_RSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type kappa(kappaSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type omega(omegaSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type theta(thetaSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type alpha(alphaSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type Sigma_inv_old(Sigma_inv_oldSEXP);
-    Rcpp::traits::input_parameter< double >::type rho_old(rho_oldSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type log_sum_exp(log_sum_expSEXP);
     Rcpp::traits::input_parameter< arma::mat >::type theta_prior_mean_mat(theta_prior_mean_matSEXP);
     Rcpp::traits::input_parameter< arma::vec >::type theta_prior_mean_vec(theta_prior_mean_vecSEXP);
-    rcpp_result_gen = Rcpp::wrap(theta_update(X_star, R, c, p_g, n, sum_R, kappa, omega, theta, alpha, Sigma_inv_old, rho_old, log_sum_exp, theta_prior_mean_mat, theta_prior_mean_vec));
+    rcpp_result_gen = Rcpp::wrap(theta_update(k, X_star, H_row, c, p_g, n, kappa, omega, theta, alpha, Sigma_inv_old, log_sum_exp, theta_prior_mean_mat, theta_prior_mean_vec));
     return rcpp_result_gen;
 END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_MLDM_MLDM1", (DL_FUNC) &_MLDM_MLDM1, 15},
-    {"_MLDM_MLDM", (DL_FUNC) &_MLDM_MLDM, 19},
+    {"_MLDM_MLDM1", (DL_FUNC) &_MLDM_MLDM1, 16},
+    {"_MLDM_MLDM", (DL_FUNC) &_MLDM_MLDM, 20},
     {"_MLDM_Sigma_inv_update", (DL_FUNC) &_MLDM_Sigma_inv_update, 9},
-    {"_MLDM_alpha_update", (DL_FUNC) &_MLDM_alpha_update, 7},
+    {"_MLDM_alpha_update", (DL_FUNC) &_MLDM_alpha_update, 8},
     {"_MLDM_gamma_update", (DL_FUNC) &_MLDM_gamma_update, 9},
     {"_MLDM_omega_update", (DL_FUNC) &_MLDM_omega_update, 5},
-    {"_MLDM_p_signal_full_create", (DL_FUNC) &_MLDM_p_signal_full_create, 3},
-    {"_MLDM_p_signal_space_create", (DL_FUNC) &_MLDM_p_signal_space_create, 1},
+    {"_MLDM_p_signal_full_create", (DL_FUNC) &_MLDM_p_signal_full_create, 4},
+    {"_MLDM_p_signal_space_create", (DL_FUNC) &_MLDM_p_signal_space_create, 2},
     {"_MLDM_psi1_create", (DL_FUNC) &_MLDM_psi1_create, 1},
     {"_MLDM_psi2_create", (DL_FUNC) &_MLDM_psi2_create, 1},
     {"_MLDM_rcpp_pgdraw", (DL_FUNC) &_MLDM_rcpp_pgdraw, 2},
-    {"_MLDM_rho_update", (DL_FUNC) &_MLDM_rho_update, 12},
+    {"_MLDM_rho_update", (DL_FUNC) &_MLDM_rho_update, 14},
     {"_MLDM_sigma2_update", (DL_FUNC) &_MLDM_sigma2_update, 7},
-    {"_MLDM_theta_update", (DL_FUNC) &_MLDM_theta_update, 15},
+    {"_MLDM_theta_update", (DL_FUNC) &_MLDM_theta_update, 14},
     {NULL, NULL, 0}
 };
 
