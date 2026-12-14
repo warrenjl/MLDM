@@ -412,7 +412,7 @@ for(int j = 1; j < mcmc_samples; ++j){
                              Rcpp::Named("Sigma_inv") = Sigma_inv,
                              Rcpp::Named("rho") = rho,
                              Rcpp::Named("reference_region") = reference_region,
-                             Rcpp::Named("nonref") = nonref,
+                             Rcpp::Named("nonref") = nonref + 1,
                              Rcpp::Named("acctot_rho_trans") = acctot_rho_trans);
   
    }
