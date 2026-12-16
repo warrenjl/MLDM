@@ -29,6 +29,14 @@ p_signal_full_create <- function(reference_region, beta, gamma, v) {
     .Call(`_MLDM_p_signal_full_create`, reference_region, beta, gamma, v)
 }
 
+p_signal_marginal_full_create <- function(reference_region, beta, gamma, v, delta, x) {
+    .Call(`_MLDM_p_signal_marginal_full_create`, reference_region, beta, gamma, v, delta, x)
+}
+
+p_signal_marginal_space_create <- function(reference_region, beta, delta, x) {
+    .Call(`_MLDM_p_signal_marginal_space_create`, reference_region, beta, delta, x)
+}
+
 p_signal_space_create <- function(reference_region, beta) {
     .Call(`_MLDM_p_signal_space_create`, reference_region, beta)
 }

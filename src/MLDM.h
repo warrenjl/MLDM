@@ -3,9 +3,21 @@
 
 arma::cube p_signal_space_create(arma::cube beta);
 
+arma::cube p_signal_marginal_space_create(int reference_region,
+                                          arma::cube beta,
+                                          arma::cube delta,
+                                          arma::mat x);
+
 arma::cube p_signal_full_create(arma::cube beta,
                                 arma::cube gamma,
                                 arma::mat v);
+
+arma::cube p_signal_marginal_full_create(int reference_region,
+                                         arma::cube beta,
+                                         arma::cube gamma,
+                                         arma::mat v,
+                                         arma::cube delta,
+                                         arma::mat x);
 
 arma::cube psi1_create(arma::cube p_signal);
 

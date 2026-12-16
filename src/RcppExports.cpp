@@ -152,6 +152,36 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// p_signal_marginal_full_create
+arma::cube p_signal_marginal_full_create(int reference_region, arma::cube beta, arma::cube gamma, arma::mat v, arma::cube delta, arma::mat x);
+RcppExport SEXP _MLDM_p_signal_marginal_full_create(SEXP reference_regionSEXP, SEXP betaSEXP, SEXP gammaSEXP, SEXP vSEXP, SEXP deltaSEXP, SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type reference_region(reference_regionSEXP);
+    Rcpp::traits::input_parameter< arma::cube >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< arma::cube >::type gamma(gammaSEXP);
+    Rcpp::traits::input_parameter< arma::mat >::type v(vSEXP);
+    Rcpp::traits::input_parameter< arma::cube >::type delta(deltaSEXP);
+    Rcpp::traits::input_parameter< arma::mat >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(p_signal_marginal_full_create(reference_region, beta, gamma, v, delta, x));
+    return rcpp_result_gen;
+END_RCPP
+}
+// p_signal_marginal_space_create
+arma::cube p_signal_marginal_space_create(int reference_region, arma::cube beta, arma::cube delta, arma::mat x);
+RcppExport SEXP _MLDM_p_signal_marginal_space_create(SEXP reference_regionSEXP, SEXP betaSEXP, SEXP deltaSEXP, SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type reference_region(reference_regionSEXP);
+    Rcpp::traits::input_parameter< arma::cube >::type beta(betaSEXP);
+    Rcpp::traits::input_parameter< arma::cube >::type delta(deltaSEXP);
+    Rcpp::traits::input_parameter< arma::mat >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(p_signal_marginal_space_create(reference_region, beta, delta, x));
+    return rcpp_result_gen;
+END_RCPP
+}
 // p_signal_space_create
 arma::cube p_signal_space_create(int reference_region, arma::cube beta);
 RcppExport SEXP _MLDM_p_signal_space_create(SEXP reference_regionSEXP, SEXP betaSEXP) {
@@ -272,6 +302,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_MLDM_gamma_update", (DL_FUNC) &_MLDM_gamma_update, 9},
     {"_MLDM_omega_update", (DL_FUNC) &_MLDM_omega_update, 5},
     {"_MLDM_p_signal_full_create", (DL_FUNC) &_MLDM_p_signal_full_create, 4},
+    {"_MLDM_p_signal_marginal_full_create", (DL_FUNC) &_MLDM_p_signal_marginal_full_create, 6},
+    {"_MLDM_p_signal_marginal_space_create", (DL_FUNC) &_MLDM_p_signal_marginal_space_create, 4},
     {"_MLDM_p_signal_space_create", (DL_FUNC) &_MLDM_p_signal_space_create, 2},
     {"_MLDM_psi1_create", (DL_FUNC) &_MLDM_psi1_create, 1},
     {"_MLDM_psi2_create", (DL_FUNC) &_MLDM_psi2_create, 1},
