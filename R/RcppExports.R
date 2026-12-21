@@ -5,8 +5,8 @@ MLDM1 <- function(mcmc_samples, z, n, m, v, R, x, reference_region, metrop_sd_rh
     .Call(`_MLDM_MLDM1`, mcmc_samples, z, n, m, v, R, x, reference_region, metrop_sd_rho_trans, sigma2_gamma_prior, Sigma_inv_scale_prior, Sigma_inv_df_prior, theta_init, gamma_init, Sigma_inv_init, rho_init)
 }
 
-MLDM <- function(mcmc_samples, z, n, m, v, R, x, reference_region, metrop_sd_rho_trans, sigma2_gamma_prior = NULL, a_sigma2_prior = NULL, b_sigma2_prior = NULL, Sigma_inv_scale_prior = NULL, Sigma_inv_df_prior = NULL, theta_init = NULL, gamma_init = NULL, alpha_init = NULL, sigma2_init = NULL, Sigma_inv_init = NULL, rho_init = NULL) {
-    .Call(`_MLDM_MLDM`, mcmc_samples, z, n, m, v, R, x, reference_region, metrop_sd_rho_trans, sigma2_gamma_prior, a_sigma2_prior, b_sigma2_prior, Sigma_inv_scale_prior, Sigma_inv_df_prior, theta_init, gamma_init, alpha_init, sigma2_init, Sigma_inv_init, rho_init)
+MLDM <- function(mcmc_samples, z, n, m, v, R, x, reference_region, metrop_sd_rho_trans, alpha_keep = NULL, sigma2_gamma_prior = NULL, a_sigma2_prior = NULL, b_sigma2_prior = NULL, Sigma_inv_scale_prior = NULL, Sigma_inv_df_prior = NULL, theta_init = NULL, gamma_init = NULL, alpha_init = NULL, sigma2_init = NULL, Sigma_inv_init = NULL, rho_init = NULL) {
+    .Call(`_MLDM_MLDM`, mcmc_samples, z, n, m, v, R, x, reference_region, metrop_sd_rho_trans, alpha_keep, sigma2_gamma_prior, a_sigma2_prior, b_sigma2_prior, Sigma_inv_scale_prior, Sigma_inv_df_prior, theta_init, gamma_init, alpha_init, sigma2_init, Sigma_inv_init, rho_init)
 }
 
 Sigma_inv_update <- function(c, d, p_g, v_design_list, theta, gamma_long, H, Sigma_inv_scale_inv, Sigma_inv_df) {

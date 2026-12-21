@@ -15,6 +15,7 @@ Rcpp::List MLDM(int mcmc_samples,
                 arma::mat x,
                 int reference_region,
                 double metrop_sd_rho_trans,
+                Rcpp::Nullable<int> alpha_keep = R_NilValue,  //0: no; 1: yes
                 Rcpp::Nullable<double> sigma2_gamma_prior = R_NilValue,
                 Rcpp::Nullable<double> a_sigma2_prior = R_NilValue,
                 Rcpp::Nullable<double> b_sigma2_prior = R_NilValue,
@@ -148,6 +149,15 @@ arma::cube Sigma_inv((c*(1 + p_g)), (c*(1 + p_g)), mcmc_samples); Sigma_inv.fill
 arma::vec rho(mcmc_samples); rho.fill(0.00);
 arma::mat omega(sum_n, (d-1)); omega.fill(0.00);
 
+int alpha_keep_ind = 0;
+if(alpha_keep.isNotNull()){
+  alpha_keep_ind = Rcpp::as<int>(alpha_keep);
+  }
+arma::cube alpha_samples;
+if(alpha_keep_ind == 1){
+   alpha_samples.set_size(sum_n, (d-1), mcmc_samples);
+   }
+
 //Prior Information
 double sigma2_gamma = 10000.00;
 if(sigma2_gamma_prior.isNotNull()){
@@ -198,6 +208,9 @@ arma::mat theta_prior_mean = arma::reshape(prod,
 if(alpha_init.isNotNull()){
   alpha = Rcpp::as<arma::mat>(alpha_init);
   }
+if(alpha_keep_ind == 1){
+   alpha_samples.slice(0) = alpha;
+   }
 
 arma::mat temp_mat(sum_n, d); temp_mat.fill(0.00);
 for(int j = 0; j < (d-1); ++j){
@@ -301,8 +314,13 @@ for(int j = 1; j < mcmc_samples; ++j){
                                   alpha_prior_cov_inv);
       temp_mat.col(nonref(k)) = X_star*theta.slice(j).col(k) +
                                 alpha.col(k);
-      
+
       }
+
+   //Store alpha
+   if(alpha_keep_ind == 1){
+     alpha_samples.slice(j) = alpha;
+     }
    
    //gamma
    Rcpp::List gamma_output = gamma_update(v_design_list,
@@ -405,15 +423,21 @@ for(int j = 1; j < mcmc_samples; ++j){
     
      }
   
-   return Rcpp::List::create(Rcpp::Named("beta") = beta,
-                             Rcpp::Named("gamma") = gamma,
-                             Rcpp::Named("delta") = delta,
-                             Rcpp::Named("sigma2") = sigma2,
-                             Rcpp::Named("Sigma_inv") = Sigma_inv,
-                             Rcpp::Named("rho") = rho,
-                             Rcpp::Named("reference_region") = reference_region,
-                             Rcpp::Named("nonref") = nonref + 1,
-                             Rcpp::Named("acctot_rho_trans") = acctot_rho_trans);
+   Rcpp::List results = Rcpp::List::create(Rcpp::Named("beta") = beta,
+                                           Rcpp::Named("gamma") = gamma,
+                                           Rcpp::Named("delta") = delta,
+                                           Rcpp::Named("sigma2") = sigma2,
+                                           Rcpp::Named("Sigma_inv") = Sigma_inv,
+                                           Rcpp::Named("rho") = rho,
+                                           Rcpp::Named("reference_region") = reference_region,
+                                           Rcpp::Named("nonref") = nonref + 1,
+                                           Rcpp::Named("acctot_rho_trans") = acctot_rho_trans);
+
+   if(alpha_keep_ind == 1){
+     results["alpha"] = alpha_samples;
+     }
+
+   return(results);
   
    }
 
