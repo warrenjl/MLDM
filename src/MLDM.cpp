@@ -16,6 +16,8 @@ Rcpp::List MLDM(int mcmc_samples,
                 int reference_region,
                 double metrop_sd_rho_trans,
                 Rcpp::Nullable<int> alpha_keep = R_NilValue,  //0: no; 1: yes
+                Rcpp::Nullable<int> alpha_burnin = R_NilValue, 
+                Rcpp::Nullable<int> alpha_thin = R_NilValue,  
                 Rcpp::Nullable<double> sigma2_gamma_prior = R_NilValue,
                 Rcpp::Nullable<double> a_sigma2_prior = R_NilValue,
                 Rcpp::Nullable<double> b_sigma2_prior = R_NilValue,
@@ -153,10 +155,26 @@ int alpha_keep_ind = 0;
 if(alpha_keep.isNotNull()){
   alpha_keep_ind = Rcpp::as<int>(alpha_keep);
   }
+int alpha_burnin_ind = 0;
+if(alpha_burnin.isNotNull()){
+  alpha_burnin_ind = Rcpp::as<int>(alpha_burnin);
+  }
+int alpha_thin_ind = 1;
+if(alpha_thin.isNotNull()){
+  alpha_thin_ind = Rcpp::as<int>(alpha_thin);
+  }
 arma::cube alpha_samples;
+int alpha_counter = 0;
 if(alpha_keep_ind == 1){
-   alpha_samples.set_size(sum_n, (d-1), mcmc_samples);
-   }
+   
+  int alpha_n_samples = 1 +
+                        (mcmc_samples - alpha_burnin_ind - 1)/alpha_thin_ind;
+
+  alpha_samples.set_size(sum_n, 
+                         (d-1), 
+                         alpha_n_samples);
+  
+  }
 
 //Prior Information
 double sigma2_gamma = 10000.00;
@@ -208,9 +226,12 @@ arma::mat theta_prior_mean = arma::reshape(prod,
 if(alpha_init.isNotNull()){
   alpha = Rcpp::as<arma::mat>(alpha_init);
   }
-if(alpha_keep_ind == 1){
-   alpha_samples.slice(0) = alpha;
-   }
+if(alpha_keep_ind == 1 && alpha_burnin_ind == 0){
+  
+  alpha_samples.slice(alpha_counter) = alpha;
+  alpha_counter++;
+  
+  }
 
 arma::mat temp_mat(sum_n, d); temp_mat.fill(0.00);
 for(int j = 0; j < (d-1); ++j){
@@ -319,7 +340,12 @@ for(int j = 1; j < mcmc_samples; ++j){
 
    //Store alpha
    if(alpha_keep_ind == 1){
-     alpha_samples.slice(j) = alpha;
+     if(j >= alpha_burnin_ind &&(j - alpha_burnin_ind) % alpha_thin_ind == 0){
+
+       alpha_samples.slice(alpha_counter) = alpha;
+       alpha_counter++;
+
+       }
      }
    
    //gamma

@@ -126,6 +126,8 @@ Rcpp::List MLDM(int mcmc_samples,
                 int reference_region,
                 double metrop_sd_rho_trans,
                 Rcpp::Nullable<int> alpha_keep,  //0: no; 1: yes
+                Rcpp::Nullable<int> alpha_burnin, 
+                Rcpp::Nullable<int> alpha_thin,  
                 Rcpp::Nullable<double> sigma2_gamma_prior,
                 Rcpp::Nullable<double> a_sigma2_prior,
                 Rcpp::Nullable<double> b_sigma2_prior,
